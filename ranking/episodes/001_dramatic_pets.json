@@ -1,0 +1,76 @@
+{
+  "title_top": "RANKING THE MOST",
+  "title_main": "DRAMATIC PETS",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+50%",
+  "items": [
+    {
+      "rank": 5,
+      "label": "Shelf Jumper",
+      "file": "B1a4Ggutt5A.mp4",
+      "start": 4.0,
+      "end": 12.5,
+      "credit": "bavarecmk",
+      "url": "https://www.youtube.com/watch?v=B1a4Ggutt5A",
+      "lines": [
+        "Ranking the most dramatic pets.",
+        "Number five. This kitten says, I got this.",
+        "He did not got this."
+      ],
+      "crop_x": 0.1
+    },
+    {
+      "rank": 4,
+      "label": "Bruno",
+      "file": "H05X2luOGAQ.mp4",
+      "start": 19.0,
+      "end": 28.5,
+      "credit": "Motivation Mango",
+      "url": "https://www.youtube.com/watch?v=H05X2luOGAQ",
+      "lines": [
+        "Number four. His owner left for two years.",
+        "Bruno would like a formal apology."
+      ]
+    },
+    {
+      "rank": 3,
+      "label": "Pillow Hater",
+      "file": "_ySTOTVp_Kc.mp4",
+      "start": 31.0,
+      "end": 41.0,
+      "credit": "AMomWithDogs",
+      "url": "https://www.youtube.com/watch?v=_ySTOTVp_Kc",
+      "lines": [
+        "Number three. Mom hugged a pillow.",
+        "Fitz treats it like a betrayal."
+      ],
+      "crop_x": 0.3
+    },
+    {
+      "rank": 2,
+      "label": "Sneeze Police",
+      "file": "R4cLFBoQKuI.mp4",
+      "start": 20.0,
+      "end": 30.0,
+      "credit": "AMomWithDogs",
+      "url": "https://www.youtube.com/watch?v=R4cLFBoQKuI",
+      "lines": [
+        "Number two. Mom sneezed. Once.",
+        "Fitz is filing a complaint."
+      ]
+    },
+    {
+      "rank": 1,
+      "label": "Bizkit",
+      "file": "z2BgjH_CtIA.mp4",
+      "start": 11.0,
+      "end": 23.2,
+      "credit": "MarinaHD2001",
+      "url": "https://www.youtube.com/watch?v=z2BgjH_CtIA",
+      "lines": [
+        "And number one. Bizkit is chasing something in his dream.",
+        "Straight into the wall."
+      ]
+    }
+  ]
+}
