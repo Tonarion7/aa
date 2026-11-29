@@ -8,13 +8,12 @@
       "rank": 5,
       "label": "Shelf Jumper",
       "file": "B1a4Ggutt5A.mp4",
-      "start": 4.0,
+      "start": 5.5,
       "end": 12.5,
       "credit": "bavarecmk",
       "url": "https://www.youtube.com/watch?v=B1a4Ggutt5A",
       "lines": [
-        "Ranking the most dramatic pets.",
-        "Number five. This kitten says, I got this.",
+        "This kitten: \"I got this.\"",
         "He did not got this."
       ],
       "crop_x": 0.1
@@ -28,8 +27,8 @@
       "credit": "Motivation Mango",
       "url": "https://www.youtube.com/watch?v=H05X2luOGAQ",
       "lines": [
-        "Number four. His owner left for two years.",
-        "Bruno would like a formal apology."
+        "Owner left for 2 years.",
+        "Bruno wants a formal apology."
       ]
     },
     {
@@ -41,8 +40,8 @@
       "credit": "AMomWithDogs",
       "url": "https://www.youtube.com/watch?v=_ySTOTVp_Kc",
       "lines": [
-        "Number three. Mom hugged a pillow.",
-        "Fitz treats it like a betrayal."
+        "Mom hugged a pillow.",
+        "Fitz calls it betrayal."
       ],
       "crop_x": 0.3
     },
@@ -55,7 +54,7 @@
       "credit": "AMomWithDogs",
       "url": "https://www.youtube.com/watch?v=R4cLFBoQKuI",
       "lines": [
-        "Number two. Mom sneezed. Once.",
+        "Mom sneezed. Once.",
         "Fitz is filing a complaint."
       ]
     },
@@ -68,9 +67,17 @@
       "credit": "MarinaHD2001",
       "url": "https://www.youtube.com/watch?v=z2BgjH_CtIA",
       "lines": [
-        "And number one. Bizkit is chasing something in his dream.",
-        "Straight into the wall."
-      ]
+        "Chasing something in his dream...",
+        "...straight into the wall."
+      ],
+      "vo_at": 4.0
     }
-  ]
+  ],
+  "narration": false,
+  "bgm": {
+    "file": "bgm/monkeys_spinning_monkeys.mp3",
+    "volume": 0.28,
+    "start": 0,
+    "credit": "\"Monkeys Spinning Monkeys\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/"
+  }
 }

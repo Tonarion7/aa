@@ -10,6 +10,10 @@
 | 2 | 0:20–0:30 | POV: You Sneeze in Front of an Overdramatic Golden Retriever | AMomWithDogs | https://www.youtube.com/watch?v=R4cLFBoQKuI |
 | 1 | 0:11–0:23 | Bizkit the Sleep Walking Dog | MarinaHD2001 | https://www.youtube.com/watch?v=z2BgjH_CtIA |
 
+## 배경음악 (BGM 버전)
+- "Monkeys Spinning Monkeys" – Kevin MacLeod (incompetech.com), CC BY 4.0. 웃긴 영상·랭킹 쇼츠에서 가장 많이 쓰이는 무료 BGM 중 하나. incompetech 공식 사이트에서 받았고 라이선스 표기 확인함.
+- 예시 쇼츠의 음악은 존 시나 입장곡(WWE 소유)이라 사용하지 않음.
+
 ## 제외한 후보와 이유
 - Tapfer the GermanSheperd (AUb8lnmm_3E): CC BY 표시는 있지만 소리 분석상 배경음악이 계속 깔려 있음
 - Kiki the Ferret (EfbW8Exsytc): 설명란에 배경음악 사용 표기
@@ -25,5 +29,9 @@ Clips used under Creative Commons Attribution (CC BY):
 #3 "When Your Overdramatic Golden Retriever Gets Jealous Over THIS!" by AMomWithDogs – https://youtu.be/_ySTOTVp_Kc
 #2 "POV: You Sneeze in Front of an Overdramatic Golden Retriever" by AMomWithDogs – https://youtu.be/R4cLFBoQKuI
 #1 "Bizkit the Sleep Walking Dog" by MarinaHD2001 – https://youtu.be/z2BgjH_CtIA
-Clips were trimmed, cropped to 9:16, and combined with ranking graphics, narration and captions.
+Clips were trimmed, cropped to 9:16, and combined with ranking graphics, captions and music.
 License: https://creativecommons.org/licenses/by/3.0/
+
+Music: "Monkeys Spinning Monkeys" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/

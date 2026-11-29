@@ -124,12 +124,16 @@ def render_item(ep, idx, clips_dir, work):
     # narration chunks back to back starting at it.get("vo_at", 0.15)
     t = it.get("vo_at", 0.15)
     chunks = []
+    narrate = ep.get("narration", True)
     for k, line in enumerate(it["lines"]):
-        a = os.path.join(work, f"vo_{idx}_{k}.wav")
-        dur = tts(line, a, ep["voice"], ep["rate"])
+        if narrate:
+            a = os.path.join(work, f"vo_{idx}_{k}.wav")
+            dur = tts(line, a, ep["voice"], ep["rate"])
+        else:  # caption only: reading time
+            a, dur = None, max(1.8, 0.36 * len(line.split()) + 0.6)
         chunks.append((line, a, t, dur))
         t += dur + 0.05
-    vo_end = t
+    vo_end = t if narrate else 0
     assert vo_end < seg_len, f"narration {vo_end:.1f}s longer than clip {seg_len:.1f}s for rank {it['rank']}"
     ov = os.path.join(work, f"ov_{idx}.png")
     frame_png(ep, idx, ov)
@@ -137,14 +141,15 @@ def render_item(ep, idx, clips_dir, work):
     for k, (line, a, st, dur) in enumerate(chunks):
         p = os.path.join(work, f"sub_{idx}_{k}.png")
         sub_png(line, p)
-        subs.append((p, st, st + dur + 0.05))
+        subs.append((p, st, st + dur))
 
     cx = it.get("crop_x", 0.5)  # 0..1 horizontal focus
     inputs = ["-ss", str(it["start"]), "-t", f"{seg_len:.3f}", "-i", src, "-loop", "1", "-t", f"{seg_len:.3f}", "-i", ov]
     for p, _, _ in subs:
         inputs += ["-loop", "1", "-t", f"{seg_len:.3f}", "-i", p]
     for _, a, _, _ in chunks:
-        inputs += ["-i", a]
+        if a:
+            inputs += ["-i", a]
     fc = []
     fc.append(f"color=black:s={W}x{H}:r=30:d={seg_len:.3f}[bg]")
     fc.append(f"[0:v]scale={W}:{VID_H}:force_original_aspect_ratio=increase,"
@@ -162,11 +167,16 @@ def render_item(ep, idx, clips_dir, work):
               f"apad,atrim=0:{seg_len:.3f}[orig]")
     base = 2 + len(subs)
     mix = ["[orig]"]
-    for k, (_, _, st, _) in enumerate(chunks):
+    for k, (_, a, st, _) in enumerate(chunks):
+        if not a:
+            continue
         ms = int(st * 1000)
         fc.append(f"[{base+k}:a]adelay={ms}|{ms},volume=1.6[n{k}]")
         mix.append(f"[n{k}]")
-    fc.append(f"{''.join(mix)}amix=inputs={len(mix)}:normalize=0:duration=first[a]")
+    if len(mix) > 1:
+        fc.append(f"{''.join(mix)}amix=inputs={len(mix)}:normalize=0:duration=first[a]")
+    else:
+        fc.append("[orig]anull[a]")
     out = os.path.join(work, f"seg_{idx}.mp4")
     run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(fc),
          "-map", f"[{last}]", "-map", "[a]", "-t", f"{seg_len:.3f}",
@@ -184,8 +194,21 @@ def main():
     with open(lst, "w") as f:
         for s in segs:
             f.write(f"file '{s}'\n")
-    run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst,
-         "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", out])
+    bgm = ep.get("bgm")
+    if bgm:
+        # background music looped under the clips' own sound, faded out at the end
+        total = sum(probe_dur(x) for x in segs)
+        vol = bgm.get("volume", 0.3)
+        af = (f"[1:a]aresample=48000,aformat=channel_layouts=stereo,volume={vol},"
+              f"atrim=0:{total:.3f},afade=t=out:st={total-1.5:.3f}:d=1.5[m];"
+              f"[0:a][m]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+        run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst,
+             "-stream_loop", "-1", "-ss", str(bgm.get("start", 0)), "-i", bgm["file"],
+             "-filter_complex", af, "-map", "0:v", "-map", "[a]",
+             "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}", out])
+    else:
+        run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst,
+             "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", out])
     print(out, probe_dur(out))
 
 
